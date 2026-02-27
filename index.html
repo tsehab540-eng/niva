@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fastnivasell/title>
+    <style>
+        body { background-color: #0f172a; color: white; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; }
+        .loading { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+        .progress-bar { width: 200px; height: 5px; background: #333; margin-top: 10px; border-radius: 5px; overflow: hidden; }
+        .progress-fill { width: 0%; height: 100%; background: linear-gradient(to right, #3b82f6, #22c55e); animation: load 3s forwards; }
+        @keyframes load { to { width: 100%; } }
+        .main-content { display: none; }
+        .card { background: #1e293b; padding: 15px; border-radius: 15px; margin-bottom: 10px; border: 1px solid #334155; }
+        .btn-buy { background: #3b82f6; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; }
+        /* Modal Style */
+        .modal { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: #1e293b; border-radius: 20px 20px 0 0; padding: 20px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <div id="loader" class="loading">
+        <img src="https://i.ibb.co/vzP7mP5/niva-logo.png" width="100">
+        <h2>NIVA <span style="color: #22c55e;">SELL</span> BOT</h2>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+    </div>
+
+    <div id="app" class="main-content">
+        <div class="card">
+            <h3>NIVA COIN</h3>
+            <p>User Rate: 3.6৳ | Admin Rate: 3.8৳</p>
+            <button class="btn-buy" onclick="openModal()">Sell NIVA COIN</button>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <h3>Sell NIVA COIN</h3>
+        <p>SEND COINS TO THIS ID:</p>
+        <strong id="admin-id">xhuvo254</strong>
+        <button onclick="copyID()">COPY ID</button>
+        <br><br>
+        <button onclick="closeModal()" style="background: red; color: white; border: none; padding: 5px 10px;">Close</button>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+        }, 3000);
+
+        function openModal() { document.getElementById('modal').style.display = 'block'; }
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+        function copyID() {
+            const id = document.getElementById('admin-id').innerText;
+            navigator.clipboard.writeText(id);
+            alert("ID Copied: " + id);
+        }
+    </script>
+</body>
+</html>
